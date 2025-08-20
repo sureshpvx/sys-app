@@ -1,0 +1,28 @@
+<!-- Header/Navbar -->
+<header class="bg-slate-800 shadow-lg sticky top-0 z-50">
+  <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+      
+      <!-- Logo/Brand Name -->
+      <div class="flex-shrink-0">
+        <%= link_to 'LinkAggregator', root_path, class: "text-2xl font-bold text-cyan-400" %>
+      </div>
+
+      <!-- Navigation Links & Buttons -->
+      <div class="flex items-center space-x-4">
+        <% if user_signed_in? %>
+          <!-- Links for logged-in users -->
+          <%= link_to 'New Post', '#', class: "text-slate-300 hover:bg-slate-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium" %>
+          
+          <!-- Logout Button -->
+          <%= button_to "Log Out", destroy_user_session_path, method: :delete, class: "bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded-md text-sm transition-colors" %>
+        <% else %>
+          <!-- Buttons for logged-out users -->
+          <%= link_to "Sign In", new_user_session_path, class: "text-slate-300 hover:bg-slate-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium" %>
+          <%= link_to "Sign Up", new_user_registration_path, class: "bg-cyan-600 hover:bg-cyan-700 text-white font-bold py-2 px-4 rounded-md text-sm transition-colors" %>
+        <% end %>
+      </div>
+
+    </div>
+  </nav>
+</header>
