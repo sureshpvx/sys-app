@@ -1,23 +1,19 @@
 <div class="min-h-screen bg-slate-900 text-white flex items-center justify-center p-4">
   <div class="w-full max-w-6xl mx-auto lg:grid lg:grid-cols-2 rounded-3xl shadow-2xl overflow-hidden">
     
-    <!-- Left Panel: Branding & Welcome Message -->
     <div class="hidden lg:flex flex-col justify-center items-center p-12 bg-gradient-to-br from-cyan-500 to-blue-600 text-center">
       <h1 class="text-5xl font-extrabold tracking-tight mb-4">Join Our Community</h1>
       <p class="text-lg opacity-90">
         Discover, share, and vote on the best content from around the web. Your next great find is just a signup away.
       </p>
-       <!-- You can add a logo here if you have one -->
-       <!-- <img src="/logo.svg" alt="App Logo" class="w-24 h-24 mt-8"> -->
     </div>
 
-    <!-- Right Panel: Registration Form -->
     <div class="p-8 sm:p-12 bg-slate-800">
       <div class="max-w-md mx-auto">
         <h2 class="text-3xl font-bold text-cyan-400 mb-2">Create Your Account</h2>
         <p class="text-slate-400 mb-8">Let's get you started!</p>
 
-        <%= form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
+        <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { data: { controller: "form-validation", action: "submit->form-validation#submit" }, novalidate: true }) do |f| %>
           <%= render "devise/shared/error_messages", resource: resource %>
 
           <div class="space-y-6">
@@ -25,83 +21,51 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <!-- First Name -->
               <div>
-                <%= f.label :first_name, class: "block text-sm font-medium text-slate-300 mb-2" %>
-                <div class="relative">
-                  <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                    <svg class="h-5 w-5 text-slate-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
-                      <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd" />
-                    </svg>
-                  </div>
-                  <%= f.text_field :first_name, autofocus: true, autocomplete: "first_name", placeholder: "John", class: "block w-full bg-slate-700 border border-slate-600 rounded-md py-2 pl-10 pr-3 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500" %>
-                </div>
+                <%= f.label :first_name, class: "block text-sm font-medium text-slate-300 mb-2" do %>
+                  First Name <span class="text-red-500">*</span>
+                <% end %>
+                <%= f.text_field :first_name, required: true, autofocus: true, placeholder: "John", class: "block w-full bg-slate-700 border border-slate-600 rounded-md py-2 px-3 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500", data: { action: "blur->form-validation#validateOnBlur" } %>
               </div>
 
               <!-- Last Name -->
               <div>
-                <%= f.label :last_name, class: "block text-sm font-medium text-slate-300 mb-2" %>
-                <div class="relative">
-                   <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                    <svg class="h-5 w-5 text-slate-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
-                      <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd" />
-                    </svg>
-                  </div>
-                  <%= f.text_field :last_name, autocomplete: "last_name", placeholder: "Doe", class: "block w-full bg-slate-700 border border-slate-600 rounded-md py-2 pl-10 pr-3 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500" %>
-                </div>
+                <%= f.label :last_name, class: "block text-sm font-medium text-slate-300 mb-2" do %>
+                  Last Name <span class="text-red-500">*</span>
+                <% end %>
+                <%= f.text_field :last_name, required: true, placeholder: "Doe", class: "block w-full bg-slate-700 border border-slate-600 rounded-md py-2 px-3 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500", data: { action: "blur->form-validation#validateOnBlur" } %>
               </div>
             </div>
 
             <!-- Username -->
             <div>
-              <%= f.label :username, class: "block text-sm font-medium text-slate-300 mb-2" %>
-              <div class="relative">
-                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                  <span class="text-slate-500 sm:text-sm">@</span>
-                </div>
-                <%= f.text_field :username, autocomplete: "username", placeholder: "johndoe", class: "block w-full bg-slate-700 border border-slate-600 rounded-md py-2 pl-10 pr-3 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500" %>
-              </div>
+              <%= f.label :username, class: "block text-sm font-medium text-slate-300 mb-2" do %>
+                Username <span class="text-red-500">*</span>
+              <% end %>
+              <%= f.text_field :username, required: true, placeholder: "johndoe", class: "block w-full bg-slate-700 border border-slate-600 rounded-md py-2 px-3 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500", data: { action: "blur->form-validation#validateOnBlur" } %>
             </div>
 
             <!-- Email -->
             <div>
-              <%= f.label :email, class: "block text-sm font-medium text-slate-300 mb-2" %>
-              <div class="relative">
-                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                  <svg class="h-5 w-5 text-slate-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
-                    <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
-                    <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
-                  </svg>
-                </div>
-                <%= f.email_field :email, autocomplete: "email", placeholder: "you@example.com", class: "block w-full bg-slate-700 border border-slate-600 rounded-md py-2 pl-10 pr-3 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500" %>
-              </div>
+              <%= f.label :email, class: "block text-sm font-medium text-slate-300 mb-2" do %>
+                Email <span class="text-red-500">*</span>
+              <% end %>
+              <%= f.email_field :email, required: true, placeholder: "you@example.com", class: "block w-full bg-slate-700 border border-slate-600 rounded-md py-2 px-3 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500", data: { action: "blur->form-validation#validateOnBlur" } %>
             </div>
 
             <!-- Password -->
             <div>
-              <%= f.label :password, class: "block text-sm font-medium text-slate-300 mb-2" %>
-              <div class="relative">
-                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                  <svg class="h-5 w-5 text-slate-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
-                     <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd" />
-                  </svg>
-                </div>
-                <%= f.password_field :password, autocomplete: "new-password", placeholder: "••••••••", class: "block w-full bg-slate-700 border border-slate-600 rounded-md py-2 pl-10 pr-3 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500" %>
-              </div>
-              <% if @minimum_password_length %>
-                <p class="mt-2 text-xs text-slate-500">(<%= @minimum_password_length %> characters minimum)</p>
+              <%= f.label :password, class: "block text-sm font-medium text-slate-300 mb-2" do %>
+                Password <span class="text-red-500">*</span>
               <% end %>
+              <%= f.password_field :password, required: true, placeholder: "••••••••", class: "block w-full bg-slate-700 border border-slate-600 rounded-md py-2 px-3 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500", data: { action: "blur->form-validation#validateOnBlur" } %>
             </div>
 
             <!-- Password Confirmation -->
             <div>
-              <%= f.label :password_confirmation, class: "block text-sm font-medium text-slate-300 mb-2" %>
-              <div class="relative">
-                 <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                  <svg class="h-5 w-5 text-slate-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
-                     <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd" />
-                  </svg>
-                </div>
-                <%= f.password_field :password_confirmation, autocomplete: "new-password", placeholder: "••••••••", class: "block w-full bg-slate-700 border border-slate-600 rounded-md py-2 pl-10 pr-3 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500" %>
-              </div>
+              <%= f.label :password_confirmation, class: "block text-sm font-medium text-slate-300 mb-2" do %>
+                Confirm Password <span class="text-red-500">*</span>
+              <% end %>
+              <%= f.password_field :password_confirmation, required: true, placeholder: "••••••••", class: "block w-full bg-slate-700 border border-slate-600 rounded-md py-2 px-3 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500", data: { action: "blur->form-validation#validateOnBlur" } %>
             </div>
 
             <!-- Submit Button -->
